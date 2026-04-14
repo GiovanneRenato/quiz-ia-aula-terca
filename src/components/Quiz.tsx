@@ -131,12 +131,12 @@ export default function Quiz() {
         {/* ── START SCREEN ── */}
         {phase === 'start' && (
           <div className="screen">
-            <div className="start-badge">TRIVIA CHALLENGE</div>
+            <div className="start-badge">Desafio da IA</div>
             <h1 className="start-title">
-              ARE YOU<br />SMART<br />ENOUGH?
+              Você<br />aprendeu<br />mesmo?
             </h1>
             <p className="start-sub">
-              10 questions · no second chances
+              10 perguntas · boa sorte!
             </p>
             <div className="start-divider" />
             <button
@@ -162,7 +162,7 @@ export default function Quiz() {
               <span className="q-counter">
                 {String(currentIdx + 1).padStart(2, '0')} / {String(QUESTIONS.length).padStart(2, '0')}
               </span>
-              <span className="q-score">SCORE: {score}</span>
+              <span className="q-score">PONTOS: {score}</span>
             </div>
 
             {/* Question */}
@@ -217,7 +217,7 @@ export default function Quiz() {
         {/* ── RESULTS SCREEN ── */}
         {phase === 'results' && (
           <div className="screen results-screen">
-            <div className="results-label">QUIZ COMPLETE</div>
+            <div className="results-label">QUIZ COMPLETO</div>
             <div className="score-display">
               <span className="score-num">{score}</span>
               <span className="score-denom">/{QUESTIONS.length}</span>
@@ -233,14 +233,14 @@ export default function Quiz() {
             </div>
             <p className="results-sub">
               {score === QUESTIONS.length
-                ? 'A flawless run. Exceptional knowledge across all 10 categories.'
+                ? 'PERFEITO, parece que você prestou bastante atenção!'
                 : score >= 8
-                  ? 'Outstanding performance. You clearly know your stuff.'
+                  ? 'Otimo, acertou quase todas.'
                   : score >= 6
-                    ? 'A solid effort. Room to push higher next time.'
+                    ? 'Legal, acertou bastante'
                     : score >= 4
-                      ? 'Not bad, but the knowledge gaps are showing.'
-                      : 'The questions won this round. Study up and try again.'}
+                      ? 'É... ta bom.'
+                      : 'Mandou mal, mas com mais atenção você consegue!'}
             </p>
             <button className="btn-primary" onClick={restart}>
               PLAY AGAIN
