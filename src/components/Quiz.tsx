@@ -69,11 +69,11 @@ const LABELS = ['A', 'B', 'C', 'D']
 
 function getGrade(score: number, total: number): { label: string; color: string } {
   const pct = score / total
-  if (pct === 1) return { label: 'PERFECT', color: '#7cb9e8' }
-  if (pct >= 0.8) return { label: 'EXCELLENT', color: '#7cb9e8' }
-  if (pct >= 0.6) return { label: 'GOOD', color: '#a8d8ea' }
-  if (pct >= 0.4) return { label: 'AVERAGE', color: '#ffa94d' }
-  return { label: 'TRY AGAIN', color: '#ff6b6b' }
+  if (pct === 1) return { label: 'PERFEITO', color: '#7cb9e8' }
+  if (pct >= 0.8) return { label: 'EXCELENTE', color: '#7cb9e8' }
+  if (pct >= 0.6) return { label: 'BOM', color: '#a8d8ea' }
+  if (pct >= 0.4) return { label: 'MEDIANO', color: '#ffa94d' }
+  return { label: 'TENTE NOVAMENTE', color: '#ff6b6b' }
 }
 
 export default function Quiz() {
@@ -149,7 +149,7 @@ export default function Quiz() {
                 }, 300)
               }}
             >
-              START QUIZ
+              COMEÇAR QUIZ
             </button>
           </div>
         )}
@@ -204,10 +204,10 @@ export default function Quiz() {
             {phase === 'feedback' && (
               <div className={`feedback-bar ${selected === question.correct ? 'feedback-correct' : 'feedback-wrong'}`}>
                 <span className="feedback-msg">
-                  {isCorrect ? 'CORRECT!' : 'WRONG ANSWER'}
+                  {isCorrect ? 'CORRETO!' : 'RESPOSTA ERRADA'}
                 </span>
                 <button className="btn-next" onClick={advance}>
-                  {currentIdx + 1 >= QUESTIONS.length ? 'SEE RESULTS' : 'NEXT →'}
+                  {currentIdx + 1 >= QUESTIONS.length ? 'VER RESULTADOS' : 'PROXIMA →'}
                 </button>
               </div>
             )}
@@ -243,7 +243,7 @@ export default function Quiz() {
                       : 'Mandou mal, mas com mais atenção você consegue!'}
             </p>
             <button className="btn-primary" onClick={restart}>
-              PLAY AGAIN
+              JOGAR NOVAMENTE
             </button>
           </div>
         )}
